@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-papel: #FAF3E6;
+  --color-crema: #FFFBF2;
+  --color-tinto: #24140D;
+  --color-tinto-suave: #5C4033;
+  --color-rojo: #B92B27;
+  --color-rojo-oscuro: #921E1B;
+  --color-mostaza: #D9820B;
+  --color-verde: #1E6B4B;
+  --color-borde: #24140D;
+
+  --font-rotulo: var(--font-bungee), "Impact", sans-serif;
+  --font-cartel: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #FAF3E6;
+  color: #24140D;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Letrero de panadería de barrio: borde nítido + sombra sólida */
+.cartel-card {
+  background-color: #FFFBF2;
+  border: 2px solid #24140D;
+  box-shadow: 4px 4px 0px #24140D;
+}
+
+.cartel-card-sm {
+  background-color: #FFFBF2;
+  border: 2px solid #24140D;
+  box-shadow: 2px 2px 0px #24140D;
+}
+
+.cartel-btn {
+  border: 2px solid #24140D;
+  box-shadow: 3px 3px 0px #24140D;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 120ms ease;
+}
+
+.cartel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #24140D;
+}
+
+.cartel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #24140D;
+}
+
+/* Toldo clásico de panadería colombiana */
+.toldo-stripe {
+  background: repeating-linear-gradient(
+    90deg,
+    #B92B27 0px,
+    #B92B27 26px,
+    #FFFBF2 26px,
+    #FFFBF2 52px
+  );
+}
+
+/* Textura sutil de papel de panadería */
+.fondo-panaderia {
+  background-color: #FAF3E6;
+  background-image: radial-gradient(rgba(36, 20, 13, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Estilo de tirilla térmica 80mm para impresión */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #tirilla-imprimible,
+  #tirilla-imprimible * {
+    visibility: visible;
+  }
+  #tirilla-imprimible {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0;
+    padding: 8px;
+  }
+}
